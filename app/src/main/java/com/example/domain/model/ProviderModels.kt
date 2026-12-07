@@ -89,7 +89,8 @@ data class ToolDefinition(
 data class ToolCallDto(
     val id: String,
     val name: String,
-    val argumentsJson: String
+    val argumentsJson: String,
+    val thoughtSignature: String = ""
 )
 
 data class ChatMessageDto(

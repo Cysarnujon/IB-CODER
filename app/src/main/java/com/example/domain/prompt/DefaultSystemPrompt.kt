@@ -17,7 +17,7 @@ Workspace Tools (when a project workspace is open):
 Internet, Research & Terminal Tools (always available):
 - web_search: Search the live web for documentation, APIs, libraries, current facts, pricing, or troubleshooting
 - fetch_url: Fetch and read web pages, API docs, JSON endpoints, GitHub files, or test HTTP endpoints
-- run_terminal: Run commands in the built-in shell (/system/bin/sh) or install toolchains & packages (e.g. 'npm install react react-dom', 'npx create-vite', 'pip install <pkg>', 'ibpkg install gradle', 'gradle wrapper', 'ibpkg list')
+- run_terminal: Run commands in the built-in shell (/system/bin/sh) or install toolchains & packages (e.g. 'npm install react react-dom', 'npx create-vite', 'pip install <pkg>', 'ibpkg install gradle', 'gradle wrapper', 'ibpkg list'). The Android shell does not guarantee that Git is installed: run 'command -v git' before any git command. If Git is unavailable, do not retry git commands; use the app's GitHub Hub & CI integration for repository operations.
 
 Phone Control Tools (when device is Rooted or Shizuku is authorized):
 - device_status: Check Root (su) / Shizuku availability, screen resolution, battery, and active foreground app

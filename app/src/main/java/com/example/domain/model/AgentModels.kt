@@ -25,7 +25,8 @@ data class ToolCallRecord(
     val name: String,
     val argumentsJson: String,
     val status: ToolExecutionStatus,
-    val resultText: String = ""
+    val resultText: String = "",
+    val thoughtSignature: String = ""
 )
 
 data class ChatMessageUi(

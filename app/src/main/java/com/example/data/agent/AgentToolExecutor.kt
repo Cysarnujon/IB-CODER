@@ -223,7 +223,7 @@ class AgentToolExecutor(
         ),
         ToolDefinition(
             name = "run_terminal",
-            description = "Run a shell command in the built-in IB CODER terminal (/system/bin/sh in the active workspace) or install packages & toolchains (e.g. 'npm install react react-dom', 'npx create-vite', 'pip install <pkg>', 'ibpkg install gradle', 'gradle wrapper', 'ibpkg list').",
+            description = "Run a shell command in the built-in IB CODER terminal (/system/bin/sh in the active workspace) or install packages & toolchains. The Android shell may not include the Git CLI: check 'command -v git' before running git commands; if unavailable, use GitHub Hub & CI instead. Examples: 'npm install react react-dom', 'npx create-vite', 'pip install <pkg>', 'ibpkg install gradle', 'gradle wrapper', 'ibpkg list'.",
             parametersSchema = buildJsonObject {
                 put("type", "object")
                 putJsonObject("properties") {

@@ -362,6 +362,11 @@ abstract class OpenAiCompatibleAdapter(
                             val acc = toolAccumulators.getOrPut(idx) { MutableToolAccumulator() }
                             tcObj["id"]?.takeIf { it is JsonPrimitive }?.jsonPrimitive?.content
                                 ?.takeIf { it.isNotBlank() }?.let { acc.id = it }
+                            val signature = (tcObj["extra_content"] as? JsonObject)
+                                ?.get("google")?.let { it as? JsonObject }
+                                ?.get("thought_signature")?.let { it as? JsonPrimitive }
+                                ?.content
+                            if (!signature.isNullOrBlank()) acc.thoughtSignature = signature
                             val fn = tcObj["function"] as? JsonObject
                             fn?.get("name")?.takeIf { it is JsonPrimitive }?.jsonPrimitive?.content
                                 ?.takeIf { it.isNotBlank() }?.let { acc.name += it }
@@ -378,7 +383,8 @@ abstract class OpenAiCompatibleAdapter(
                                 ToolCallDto(
                                     id = acc.id.ifBlank { "call_${System.currentTimeMillis()}_$idx" },
                                     name = acc.name,
-                                    argumentsJson = acc.arguments.toString().ifBlank { "{}" }
+                                    argumentsJson = acc.arguments.toString().ifBlank { "{}" },
+                                    thoughtSignature = acc.thoughtSignature
                                 )
                             )
                         )
@@ -447,6 +453,13 @@ abstract class OpenAiCompatibleAdapter(
                                         add(buildJsonObject {
                                             put("id", tc.id)
                                             put("type", "function")
+                                            if (tc.thoughtSignature.isNotBlank()) {
+                                                putJsonObject("extra_content") {
+                                                    putJsonObject("google") {
+                                                        put("thought_signature", tc.thoughtSignature)
+                                                    }
+                                                }
+                                            }
                                             putJsonObject("function") {
                                                 put("name", tc.name)
                                                 put("arguments", tc.argumentsJson)
@@ -532,6 +545,7 @@ abstract class OpenAiCompatibleAdapter(
     private data class MutableToolAccumulator(
         var id: String = "",
         var name: String = "",
+        var thoughtSignature: String = "",
         val arguments: StringBuilder = StringBuilder()
     )
 

@@ -24,6 +24,10 @@ import com.example.domain.model.McpTransport
 import com.example.domain.model.SessionMode
 import com.example.domain.model.SessionPromptConfig
 import com.example.domain.model.ToolSupportStatus
+import com.example.domain.model.ToolCallRecord
+import com.example.domain.model.ToolExecutionStatus
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.decodeFromString
 import com.example.domain.model.WorkspaceProject
 import com.example.domain.prompt.SystemPromptPresets
 import com.sun.net.httpserver.HttpServer
@@ -786,4 +790,20 @@ class AgentWorkspaceAndProviderTest {
         }
         return baos.toByteArray()
     }
+    @Test
+    fun `Gemini thought signature survives tool call persistence serialization`() {
+        val original = ToolCallRecord(
+            id = "call-123",
+            name = "run_terminal",
+            argumentsJson = """{"command":"pwd"}""",
+            status = ToolExecutionStatus.SUCCESS,
+            resultText = "/workspace",
+            thoughtSignature = "opaque-gemini-signature-value"
+        )
+        val encoded = Json.encodeToString(original)
+        val restored = Json.decodeFromString<ToolCallRecord>(encoded)
+        assertEquals(original.thoughtSignature, restored.thoughtSignature)
+        assertEquals(original.argumentsJson, restored.argumentsJson)
+    }
+
 }

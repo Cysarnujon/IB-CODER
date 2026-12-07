@@ -130,7 +130,7 @@ class CodingAgentOrchestrator(
                                 role = ChatRole.ASSISTANT,
                                 content = msg.content,
                                 toolCalls = msg.toolCalls.map {
-                                    ToolCallDto(it.id, it.name, it.argumentsJson)
+                                    ToolCallDto(it.id, it.name, it.argumentsJson, it.thoughtSignature)
                                 }
                             )
                         )
@@ -190,7 +190,8 @@ class CodingAgentOrchestrator(
                                 id = event.toolCall.id,
                                 name = event.toolCall.name,
                                 argumentsJson = event.toolCall.argumentsJson,
-                                status = ToolExecutionStatus.RUNNING
+                                status = ToolExecutionStatus.RUNNING,
+                                thoughtSignature = event.toolCall.thoughtSignature
                             )
                             onStreamingMessageUpdated(currentUiMessage(streaming = true))
                         }

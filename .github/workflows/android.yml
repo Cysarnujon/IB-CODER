@@ -11,7 +11,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-debug-apk:
@@ -96,18 +96,6 @@ jobs:
           name: app-test-apk
           path: src/app-test.apk
           if-no-files-found: error
-
-      - name: Commit debug APK to repository
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f src/app-test.apk
-          if ! git diff --cached --quiet; then
-            git commit -m "Build debug APK: src/app-test.apk [skip ci]"
-            git push
-          else
-            echo "No debug APK changes to commit."
-          fi
 
   build-play-bundle:
     if: "(github.event_name == 'workflow_dispatch' && inputs.build_play_bundle == true) || vars.ENABLE_PLAY_BUNDLE == 'true' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip ci]'))"
@@ -235,20 +223,6 @@ jobs:
           name: play-bundle
           path: src/app-release.aab
           if-no-files-found: error
-
-      - name: Commit Play Store bundle to repository
-        if: steps.check_secrets.outputs.ready == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase || true
-          git add -f src/app-release.aab
-          if ! git diff --cached --quiet; then
-            git commit -m "Build Play Store bundle: src/app-release.aab [skip ci]"
-            git push
-          else
-            echo "No release bundle changes to commit."
-          fi
 
       - name: Remove temporary keystore
         if: always() && steps.check_secrets.outputs.ready == 'true'
